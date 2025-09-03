@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entel - Conectando tu mundo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --entel-red: #E3000B;
+            --entel-dark: #1A1A1A;
+            --entel-blue: #009DE0;
+            --entel-yellow: #FFD100;
+            --entel-green: #00A859;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--entel-red) 0%, var(--entel-dark) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--entel-yellow);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--entel-yellow);
+        }
+        
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?ixlib=rb-4.0.3') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+        
+        .btn {
+            background-color: var(--entel-red);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: var(--entel-yellow);
+            color: var(--entel-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .features {
+            padding: 5rem 2rem;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--entel-dark);
+            font-size: 2.5rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--entel-red);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--entel-dark);
+        }
+        
+        .plans {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--entel-blue) 0%, #0066cc 100%);
+            color: white;
+        }
+        
+        .plans .section-title {
+            color: white;
+        }
+        
+        .plans-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .plan-card {
+            background-color: white;
+            color: var(--entel-dark);
+            border-radius: 15px;
+            padding: 2rem;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plan-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .plan-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--entel-red);
+        }
+        
+        .plan-card .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: var(--entel-blue);
+        }
+        
+        .plan-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .plan-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .plan-card ul li i {
+            color: var(--entel-green);
+            margin-right: 10px;
+        }
+        
+        .interactive-section {
+            padding: 5rem 2rem;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+        
+        .color-picker {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.2);
+        }
+        
+        .fun-mode {
+            background-color: var(--entel-yellow);
+            color: var(--entel-dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .fun-mode:hover {
+            transform: scale(1.1);
+        }
+        
+        footer {
+            background-color: var(--entel-dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+        
+        .footer-section h3 {
+            color: var(--entel-yellow);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--entel-yellow);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--entel-yellow);
+        }
+        
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid #444;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Modo divertido */
+        .fun .feature-card {
+            border-radius: 50px 10px 50px 10px;
+        }
+        
+        .fun .plan-card {
+            transform: rotate(2deg);
+        }
+        
+        .fun .plan-card:hover {
+            transform: rotate(0) scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-satellite"></i>
+                <span>ENTEL</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Servicios</a></li>
+                <li><a href="#">Planes</a></li>
+                <li><a href="#">Promociones</a></li>
+                <li><a href="#">Soporte</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Conectamos tu mundo de manera increíble</h1>
+        <p>Disfruta de la mejor conexión con velocidades ultrarrápidas y cobertura nacional</p>
+        <a href="#" class="btn">Descubre nuestros planes</a>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="features-grid">
+            <div class="feature-card floating">
+                <i class="fas fa-wifi"></i>
+                <h3>Internet 5G</h3>
+                <p>La velocidad más rápida para streaming, gaming y trabajo sin interrupciones.</p>
+            </div>
+            <div class="feature-card floating">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Móvil ilimitado</h3>
+                <p>Llamadas, mensajes y datos ilimitados para que siempre estés conectado.</p>
+            </div>
+            <div class="feature-card floating">
+                <i class="fas fa-tv"></i>
+                <h3>Televisión HD</h3>
+                <p>Más de 150 canales en alta definición con los mejores contenidos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="plans">
+        <h2 class="section-title">Nuestros Planes</h2>
+        <div class="plans-container">
+            <div class="plan-card">
+                <h3>Básico</h3>
+                <div class="price">S/ 79.90<span>/mes</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> 100 Mbps de internet</li>
+                    <li><i class="fas fa-check"></i> 100 minutos a todo operador</li>
+                    <li><i class="fas fa-check"></i> 5 GB de datos móviles</li>
+                    <li><i class="fas fa-check"></i> 60 canales HD</li>
+                </ul>
+                <a href="#" class="btn">Contratar ahora</a>
+            </div>
+            <div class="plan-card">
+                <h3>Avanzado</h3>
+                <div class="price">S/ 119.90<span>/mes</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> 200 Mbps de internet</li>
+                    <li><i class="fas fa-check"></i> Llamadas ilimitadas</li>
+                    <li><i class="fas fa-check"></i> 10 GB de datos móviles</li>
+                    <li><i class="fas fa-check"></i> 90 canales HD</li>
+                </ul>
+                <a href="#" class="btn">Contratar ahora</a>
+            </div>
+            <div class="plan-card">
+                <h3>Premium</h3>
+                <div class="price">S/ 149.90<span>/mes</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> 500 Mbps de internet</li>
+                    <li><i class="fas fa-check"></i> Llamadas ilimitadas</li>
+                    <li><i class="fas fa-check"></i> Datos móviles ilimitados</li>
+                    <li><i class="fas fa-check"></i> 150 canales HD + Premium</li>
+                </ul>
+                <a href="#" class="btn">Contratar ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="interactive-section">
+        <h2 class="section-title">Personaliza tu experiencia</h2>
+        <p>Selecciona tu color favorito para personalizar la página</p>
+        
+        <div class="color-picker">
+            <div class="color-option" style="background-color: #E3000B;" data-color="#E3000B"></div>
+            <div class="color-option" style="background-color: #009DE0;" data-color="#009DE0"></div>
+            <div class="color-option" style="background-color: #00A859;" data-color="#00A859"></div>
+            <div class="color-option" style="background-color: #FFD100;" data-color="#FFD100"></div>
+            <div class="color-option" style="background-color: #8E44AD;" data-color="#8E44AD"></div>
+        </div>
+        
+        <button class="fun-mode">Activar modo divertido</button>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Entel</h3>
+                <p>Líder en telecomunicaciones en Perú, brindando los mejores servicios de internet, telefonía y televisión por cable.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces rápidos</h3>
+                <ul>
+                    <li><a href="#">Portabilidad numérica</a></li>
+                    <li><a href="#">Factura electrónica</a></li>
+                    <li><a href="#">Cobertura nacional</a></li>
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Arequipa 2440, Lima</p>
+                <p><i class="fas fa-phone"></i> (01) 213-0500</p>
+                <p><i class="fas fa-envelope"></i> info@entel.com.pe</p>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Entel Perú - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Selector de colores
+        const colorOptions = document.querySelectorAll('.color-option');
+        colorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                document.documentElement.style.setProperty('--entel-red', option.getAttribute('data-color'));
+            });
+        });
+        
+        // Modo divertido
+        const funButton = document.querySelector('.fun-mode');
+        funButton.addEventListener('click', () => {
+            document.body.classList.toggle('fun');
+            
+            if (document.body.classList.contains('fun')) {
+                funButton.textContent = 'Desactivar modo divertido';
+                // Agregar confeti o efectos divertidos
+                createConfetti();
+            } else {
+                funButton.textContent = 'Activar modo divertido';
+            }
+        });
+        
+        // Efecto de confeti simple
+        function createConfetti() {
+            const colors = ['#E3000B', '#009DE0', '#00A859', '#FFD100', '#8E44AD'];
+            const container = document.querySelector('.interactive-section');
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.opacity = '0.8';
+                confetti.style.zIndex = '9999';
+                
+                container.appendChild(confetti);
+                
+                // Animación
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 0.8 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.1, 0.2, 0.8, 0.9)'
+                });
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+        
+        // Efecto de escritura en el título
+        const heroTitle = document.querySelector('.hero h1');
+        const originalText = heroTitle.textContent;
+        heroTitle.textContent = '';
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < originalText.length) {
+                heroTitle.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        
+        // Iniciar la animación cuando la página cargue
+        window.addEventListener('load', typeWriter);
+    </script>
+</body>
+</html>
